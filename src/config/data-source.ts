@@ -1,5 +1,8 @@
 import { DataSource } from 'typeorm';
 import dotenv from "dotenv";
+import { Item } from '../modules/items/entities/item.entity';
+import { Sale } from '../modules/sales/entities/sale.entity';
+import { SaleItem } from '../modules/sales/entities/sale-item.entity';
 
 dotenv.config({ quiet: true });
 
@@ -12,5 +15,5 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME!,
   synchronize: true,
   logging: false,
-  entities: [],
+  entities: [Item, Sale, SaleItem],
 });
